@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Enums';
+
+/* =========================================================
+   Mohalka HRMS — Design tokens (Milky Liquid Glass)
+   ========================================================= */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Warna identitas Mohalka Company */
+    --color-navy: #26345b;
+    --color-corporate: #6979a9;
+    --color-soft: #b9c8e8;
+    --color-milky: #f5f7fc;
+    --color-mist: #e9edf7;
+    --color-ink: #252d40;
+
+    /* Radius & bayangan konsisten */
+    --radius-glass: 1.25rem;
+    --shadow-glass: 0 8px 32px -8px rgb(38 52 91 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.7);
+    --shadow-glass-lg: 0 20px 48px -12px rgb(38 52 91 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+/* Latar belakang lembut seluruh aplikasi */
+@layer base {
+    body {
+        @apply bg-milky font-sans text-ink antialiased;
+        background-image:
+            radial-gradient(60rem 40rem at 0% 0%, rgb(185 200 232 / 0.55), transparent 60%),
+            radial-gradient(50rem 36rem at 100% 0%, rgb(105 121 169 / 0.18), transparent 60%),
+            radial-gradient(40rem 30rem at 50% 100%, rgb(233 237 247 / 0.9), transparent 70%);
+        background-attachment: fixed;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* Panel kaca utama: kartu, modal */
+@utility glass {
+    background-color: rgb(255 255 255 / 0.62);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    border-radius: var(--radius-glass);
+    box-shadow: var(--shadow-glass);
+}
+
+/* Kaca lebih tebal/susu: sidebar, modal */
+@utility glass-milky {
+    background-color: rgb(245 247 252 / 0.78);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.8);
+    box-shadow: var(--shadow-glass-lg);
+}
+
+/* Kaca tipis: navbar, dropdown */
+@utility glass-thin {
+    background-color: rgb(255 255 255 / 0.45);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgb(255 255 255 / 0.6);
+}
+
+/* Transisi halus saat halaman dimuat */
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*
+ * fill-mode "backwards" (bukan "both"): setelah animasi selesai transform dilepas.
+ * Transform yang tertinggal membuat modal (position: fixed) di dalam <main>
+ * menempel ke halaman, bukan ke layar.
+ */
+@utility page-enter {
+    animation: page-enter 0.45s ease-out backwards;
+}
+
+/* Skeleton loading */
+@utility skeleton {
+    background: linear-gradient(90deg, rgb(233 237 247 / 0.9) 25%, rgb(255 255 255 / 0.9) 50%, rgb(233 237 247 / 0.9) 75%);
+    background-size: 200% 100%;
+    animation: skeleton 1.4s ease-in-out infinite;
+    border-radius: 0.75rem;
+}
+
+@keyframes skeleton {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Scrollbar tipis */
+@layer base {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(185 200 232 / 0.8) transparent;
+    }
+}
